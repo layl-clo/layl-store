@@ -24,7 +24,16 @@
 <body>
   <a class="skip" href="#main" data-i18n="skip">Перейти к товарам</a>
 
-  <div class="announce"><p data-i18n="announcement">Заказ в WhatsApp или Telegram — ответим в течение часа</p></div>
+  <section class="intro" id="intro" aria-label="LAYL">
+    <video class="intro__video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+      <source src="video/layl-intro.mp4" type="video/mp4">
+    </video>
+    <div class="intro__shade" aria-hidden="true"></div>
+    <a class="intro__btn" href="#shop" data-i18n="introCta">Купить</a>
+    <a class="intro__down" href="#site" data-i18n-attr="aria-label:introScroll" aria-label="Листайте вниз"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+  </section>
+
+  <div class="announce" id="site"><p data-i18n="announcement">Заказ в WhatsApp или Telegram — ответим в течение часа</p></div>
 
   <header class="header" id="header">
     <div class="header__inner">
