@@ -24,18 +24,18 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0D1012; --fg: #F2F3F4; --fg-muted: #9AA0A6; --fg-soft: #B8BDC2;
-    --line: #262B30; --field-line: #3A4047; --panel: #171B1F; --soft: #171B1F;
-    --surface: #E4E6E9; --inv-bg: #171B1F; --inv-fg: #FFFFFF; --inv-muted: #B8BDC2;
+    --bg: #000000; --fg: #F2F2F2; --fg-muted: #9E9E9E; --fg-soft: #BDBDBD;
+    --line: #262626; --field-line: #3D3D3D; --panel: #121212; --soft: #121212;
+    --surface: #E6E6E6; --inv-bg: #121212; --inv-fg: #FFFFFF; --inv-muted: #BDBDBD;
     --danger: #FF6B6B; --backdrop: rgb(0 0 0 / .7); color-scheme: dark;
   }
   :root:not([data-theme="light"]) .logo-for-light { display: none; }
   :root:not([data-theme="light"]) .logo-for-dark { display: block; }
 }
 :root[data-theme="dark"] {
-  --bg: #0D1012; --fg: #F2F3F4; --fg-muted: #9AA0A6; --fg-soft: #B8BDC2;
-  --line: #262B30; --field-line: #3A4047; --panel: #171B1F; --soft: #171B1F;
-  --surface: #E4E6E9; --inv-bg: #171B1F; --inv-fg: #FFFFFF; --inv-muted: #B8BDC2;
+  --bg: #000000; --fg: #F2F2F2; --fg-muted: #9E9E9E; --fg-soft: #BDBDBD;
+  --line: #262626; --field-line: #3D3D3D; --panel: #121212; --soft: #121212;
+  --surface: #E6E6E6; --inv-bg: #121212; --inv-fg: #FFFFFF; --inv-muted: #BDBDBD;
   --danger: #FF6B6B; --backdrop: rgb(0 0 0 / .7); color-scheme: dark;
 }
 :root[data-theme="dark"] .logo-for-light { display: none; }
