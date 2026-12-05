@@ -43,7 +43,7 @@ window.LAYL_CONFIG = {
       badge: 'Первый дроп',
       image: 'img/maktub-hoodie.webp',
       images: ['img/maktub-hoodie.webp', 'img/hoodie-front.webp'],
-      sizes: ['XS', 'S', 'M', 'L', 'XL'],
+      sizes: ['S', 'M', 'L'],
       description: '«كل شيء مكتوب» — «всё предначертано». Плотный хлопковый худи оверсайз с крупной арабской надписью на спине и подписью LAYL.',
     },
     {
@@ -55,7 +55,7 @@ window.LAYL_CONFIG = {
       badge: 'Первый дроп',
       image: 'img/more-than-i-was-hoodie.webp',
       images: ['img/more-than-i-was-hoodie.webp', 'img/hoodie-front.webp'],
-      sizes: ['XS', 'S', 'M', 'L', 'XL'],
+      sizes: ['S', 'M', 'L'],
       description: '«I’m not everything I want to be, but I’m more than I was» — «я ещё не всё, кем хочу быть, но я больше, чем был». Худи оверсайз с ярким синим принтом на спине.',
     },
     {
@@ -66,7 +66,7 @@ window.LAYL_CONFIG = {
       price: 9990,
       badge: 'Первый дроп',
       image: 'img/signature-tee-black.webp',
-      sizes: ['XS', 'S', 'M', 'L', 'XL'],
+      sizes: ['S', 'M', 'L'],
       description: 'Плотная чёрная футболка свободного кроя с белым логотипом LAYL на груди.',
     },
   ],
