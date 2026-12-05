@@ -108,6 +108,10 @@ button { font: inherit; color: inherit; }
 .card__media { position: relative; aspect-ratio: 4 / 5; background: var(--surface); overflow: hidden; }
 .card__media img { width: 100%; height: 100%; object-fit: contain; padding: 8%; mix-blend-mode: multiply; transition: transform .4s var(--ease); }
 .card:hover .card__media img { transform: scale(1.04); }
+.card__media .card__alt { position: absolute; inset: 0; opacity: 0; transition: opacity .35s var(--ease), transform .4s var(--ease); }
+.card:hover .card__media .card__alt, .card:focus-visible .card__media .card__alt { opacity: 1; }
+.card__media:has(.card__alt) img:not(.card__alt) { transition: opacity .35s var(--ease), transform .4s var(--ease); }
+.card:hover .card__media:has(.card__alt) img:not(.card__alt), .card:focus-visible .card__media:has(.card__alt) img:not(.card__alt) { opacity: 0; }
 .card__badge { position: absolute; inset-inline-start: 8px; bottom: 8px; background: #fff; color: #0D1012; padding: 4px 8px; font-size: 13px; }
 .card__body { padding-top: 12px; display: grid; gap: 4px; }
 .card__title { font-size: 14px; font-weight: 500; }
@@ -156,6 +160,11 @@ dialog::backdrop { background: var(--backdrop); }
 .pm { display: grid; grid-template-columns: 1fr 1fr; }
 .pm__media { background: var(--surface); aspect-ratio: 4 / 5; }
 .pm__media img { width: 100%; height: 100%; object-fit: contain; padding: 6%; mix-blend-mode: multiply; }
+.pm__media { position: relative; }
+.pm__thumbs { position: absolute; inset-inline-start: 12px; bottom: 12px; display: flex; gap: 8px; }
+.pm__thumb { width: 56px; height: 64px; padding: 0; border: 1px solid #C9CCD0; background: #fff; cursor: pointer; overflow: hidden; }
+.pm__media .pm__thumb img { padding: 4px; }
+.pm__thumb[aria-pressed="true"] { outline: 2px solid #0D1012; outline-offset: 1px; }
 .pm__info { padding: 48px 32px 32px; display: grid; gap: 14px; align-content: start; }
 .pm__info h2 { font-size: 2rem; }
 .pm__subtitle { color: var(--fg-muted); }
