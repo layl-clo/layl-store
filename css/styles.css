@@ -243,6 +243,15 @@ input[aria-invalid="true"] { border-color: var(--danger); }
   .pm__info { padding: 24px 20px; }
   .modal { width: 100%; max-width: 100%; margin: auto 0 0; max-height: 92dvh; }
 }
+/* ---------- Интро с видео ---------- */
+.intro { position: relative; height: 100vh; height: 100svh; min-height: 480px; overflow: hidden; background: #000; color: #fff; }
+.intro__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.intro__shade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgb(0 0 0 / .15), rgb(0 0 0 / 0) 40%, rgb(0 0 0 / .45)); pointer-events: none; }
+.intro__btn { position: absolute; inset-inline-start: var(--gutter); bottom: clamp(28px, 6vh, 56px); padding: 14px 34px; border: 1.5px solid rgb(255 255 255 / .7); border-radius: 999px; background: rgb(255 255 255 / .12); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #fff; text-decoration: none; text-transform: uppercase; letter-spacing: .12em; font-weight: 500; font-size: 14px; transition: background-color .2s var(--ease), color .2s var(--ease); }
+.intro__btn:hover, .intro__btn:focus-visible { background: #fff; color: #0D1012; }
+.intro__down { position: absolute; left: 50%; bottom: clamp(28px, 6vh, 56px); width: 48px; height: 48px; margin-left: -24px; display: grid; place-items: center; color: #fff; animation: intro-bob 2.2s var(--ease) infinite; }
+.intro__down svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes intro-bob { 0%, 100% { transform: translateY(0); opacity: .75; } 50% { transform: translateY(8px); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
