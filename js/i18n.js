@@ -79,7 +79,7 @@ window.LAYL_I18N = {
       products: {
         'maktub-hoodie': { subtitle: 'Чёрный · «كل شيء مكتوب» на спине', description: '«كل شيء مكتوب» — «всё предначертано». Плотный хлопковый худи оверсайз с крупной арабской надписью на спине и подписью LAYL.' },
         'more-than-i-was-hoodie': { subtitle: 'Чёрный · синий блок с фразой на спине', description: '«I’m not everything I want to be, but I’m more than I was» — «я ещё не всё, кем хочу быть, но я больше, чем был». Худи оверсайз с ярким синим принтом на спине.' },
-        'signature-tee': { subtitle: 'Белая · логотип на груди', description: 'Плотная белая футболка свободного кроя с чёрным логотипом LAYL.' },
+        'signature-tee-black': { subtitle: 'Чёрная · логотип на груди', description: 'Плотная чёрная футболка свободного кроя с белым логотипом LAYL на груди.' },
       },
     },
 
@@ -143,7 +143,7 @@ window.LAYL_I18N = {
       products: {
         'maktub-hoodie': { subtitle: 'Қара · арқасында «كل شيء مكتوب»', description: '«كل شيء مكتوب» — «бәрі жазулы». Тығыз мақтадан тігілген оверсайз худи, арқасында үлкен араб жазуы және LAYL қолтаңбасы.' },
         'more-than-i-was-hoodie': { subtitle: 'Қара · арқасында көк блокпен жазу', description: '«I’m not everything I want to be, but I’m more than I was» — «мен әлі қалағанымның бәрі емеспін, бірақ бұрынғыдан артықпын». Арқасында ашық көк принті бар оверсайз худи.' },
-        'signature-tee': { subtitle: 'Ақ · кеудеде логотип', description: 'Қара LAYL логотипі бар, еркін пішімді тығыз ақ футболка.' },
+        'signature-tee-black': { subtitle: 'Қара · кеудеде логотип', description: 'Кеудесінде ақ LAYL логотипі бар, еркін пішімді тығыз қара футболка.' },
       },
     },
 
@@ -207,7 +207,7 @@ window.LAYL_I18N = {
       products: {
         'maktub-hoodie': { subtitle: 'Black · «كل شيء مكتوب» on the back', description: '«كل شيء مكتوب» — “everything is written”. Heavy cotton oversized hoodie with a large Arabic back print and the LAYL signature.' },
         'more-than-i-was-hoodie': { subtitle: 'Black · blue statement block on the back', description: '“I’m not everything I want to be, but I’m more than I was.” Oversized hoodie with a bold blue back print.' },
-        'signature-tee': { subtitle: 'White · chest logo', description: 'Heavy white relaxed-fit tee with a black LAYL logo.' },
+        'signature-tee-black': { subtitle: 'Black · chest logo', description: 'Heavy black relaxed-fit tee with a white LAYL logo on the chest.' },
       },
     },
 
@@ -271,7 +271,7 @@ window.LAYL_I18N = {
       products: {
         'maktub-hoodie': { subtitle: 'Nera · «كل شيء مكتوب» sulla schiena', description: '«كل شيء مكتوب» — «tutto è scritto». Felpa oversize in cotone pesante con grande scritta araba sulla schiena e firma LAYL.' },
         'more-than-i-was-hoodie': { subtitle: 'Nera · blocco blu con frase sulla schiena', description: '«I’m not everything I want to be, but I’m more than I was». Felpa oversize con stampa blu sulla schiena.' },
-        'signature-tee': { subtitle: 'Bianca · logo sul petto', description: 'T-shirt bianca in cotone pesante, vestibilità comoda, logo LAYL nero.' },
+        'signature-tee-black': { subtitle: 'Nera · logo sul petto', description: 'T-shirt nera in cotone pesante, vestibilità comoda, logo LAYL bianco sul petto.' },
       },
     },
 
@@ -335,7 +335,7 @@ window.LAYL_I18N = {
       products: {
         'maktub-hoodie': { subtitle: 'Schwarz · «كل شيء مكتوب» auf dem Rücken', description: '«كل شيء مكتوب» — „alles ist geschrieben“. Oversized-Hoodie aus schwerer Baumwolle mit großem arabischem Rückenprint und LAYL-Signatur.' },
         'more-than-i-was-hoodie': { subtitle: 'Schwarz · blauer Statement-Block auf dem Rücken', description: '„I’m not everything I want to be, but I’m more than I was.“ Oversized-Hoodie mit kräftigem blauem Rückenprint.' },
-        'signature-tee': { subtitle: 'Weiß · Logo auf der Brust', description: 'Schweres weißes T-Shirt in lockerer Passform mit schwarzem LAYL-Logo.' },
+        'signature-tee-black': { subtitle: 'Schwarz · Logo auf der Brust', description: 'Schweres schwarzes T-Shirt in lockerer Passform mit weißem LAYL-Logo auf der Brust.' },
       },
     },
 
@@ -399,7 +399,7 @@ window.LAYL_I18N = {
       products: {
         'maktub-hoodie': { subtitle: 'Noir · «كل شيء مكتوب» dans le dos', description: '« كل شيء مكتوب » — « tout est écrit ». Sweat oversize en coton épais, grande inscription arabe dans le dos et signature LAYL.' },
         'more-than-i-was-hoodie': { subtitle: 'Noir · bloc bleu avec citation dans le dos', description: '« I’m not everything I want to be, but I’m more than I was. » Sweat oversize avec un imprimé bleu vif dans le dos.' },
-        'signature-tee': { subtitle: 'Blanc · logo sur la poitrine', description: 'T-shirt blanc épais, coupe ample, logo LAYL noir.' },
+        'signature-tee-black': { subtitle: 'Noir · logo sur la poitrine', description: 'T-shirt noir épais, coupe ample, logo LAYL blanc sur la poitrine.' },
       },
     },
 
@@ -463,7 +463,7 @@ window.LAYL_I18N = {
       products: {
         'maktub-hoodie': { subtitle: 'Negra · «كل شيء مكتوب» en la espalda', description: '«كل شيء مكتوب» — «todo está escrito». Sudadera oversize de algodón grueso con gran inscripción árabe en la espalda y firma LAYL.' },
         'more-than-i-was-hoodie': { subtitle: 'Negra · bloque azul con frase en la espalda', description: '«I’m not everything I want to be, but I’m more than I was». Sudadera oversize con estampado azul en la espalda.' },
-        'signature-tee': { subtitle: 'Blanca · logo en el pecho', description: 'Camiseta blanca de algodón grueso, corte holgado, logo LAYL negro.' },
+        'signature-tee-black': { subtitle: 'Negra · logo en el pecho', description: 'Camiseta negra de algodón grueso, corte holgado, logo LAYL blanco en el pecho.' },
       },
     },
 
@@ -527,7 +527,7 @@ window.LAYL_I18N = {
       products: {
         'maktub-hoodie': { subtitle: 'Siyah · sırtında «كل شيء مكتوب»', description: '«كل شيء مكتوب» — “her şey yazılı”. Sırtında büyük Arapça yazı ve LAYL imzası olan kalın pamuklu oversize sweatshirt.' },
         'more-than-i-was-hoodie': { subtitle: 'Siyah · sırtında mavi blok yazı', description: '“I’m not everything I want to be, but I’m more than I was.” Sırtında canlı mavi baskılı oversize sweatshirt.' },
-        'signature-tee': { subtitle: 'Beyaz · göğüste logo', description: 'Siyah LAYL logolu, rahat kesim kalın beyaz tişört.' },
+        'signature-tee-black': { subtitle: 'Siyah · göğüste logo', description: 'Göğsünde beyaz LAYL logosu olan, rahat kesim kalın siyah tişört.' },
       },
     },
 
@@ -591,7 +591,7 @@ window.LAYL_I18N = {
       products: {
         'maktub-hoodie': { subtitle: 'أسود · «كل شيء مكتوب» على الظهر', description: '«كل شيء مكتوب». هودي أوفرسايز من القطن الثقيل بطباعة عربية كبيرة على الظهر وتوقيع LAYL.' },
         'more-than-i-was-hoodie': { subtitle: 'أسود · مربع أزرق بعبارة على الظهر', description: '«I’m not everything I want to be, but I’m more than I was». هودي أوفرسايز بطباعة زرقاء جريئة على الظهر.' },
-        'signature-tee': { subtitle: 'أبيض · شعار على الصدر', description: 'تيشيرت أبيض سميك بقصّة واسعة وشعار LAYL أسود.' },
+        'signature-tee-black': { subtitle: 'أسود · شعار على الصدر', description: 'تيشيرت أسود سميك بقصّة واسعة وشعار LAYL أبيض على الصدر.' },
       },
     },
   },

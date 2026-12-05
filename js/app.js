@@ -132,6 +132,7 @@
         <button class="card" data-open="${p.id}" aria-label="${esc(t('cardAria', { name: p.name, price: money(p.price) }))}">
           <div class="card__media">
             <img src="${p.image}" alt="" loading="lazy" width="400" height="500">
+            ${p.images && p.images[1] ? `<img class="card__alt" src="${p.images[1]}" alt="" loading="lazy" width="400" height="500">` : ''}
             ${p.badge ? `<span class="card__badge">${esc(t('badgeNew'))}</span>` : ''}
           </div>
           <div class="card__body">
@@ -149,7 +150,9 @@
   $('#product-grid').addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) openProduct(b.dataset.open); });
 
   function fillProduct() {
-    $('#pm-img').src = current.image;
+    const pics = current.images || [current.image];
+    $('#pm-img').src = pics[0];
+    $('#pm-thumbs').innerHTML = pics.length > 1 ? pics.map((src, i) => `<button type="button" class="pm__thumb" data-pic="${src}" aria-pressed="${i === 0}" aria-label="${esc(current.name)} ${i + 1}/${pics.length}"><img src="${src}" alt=""></button>`).join('') : '';
     $('#pm-img').alt = `${current.name} — ${pText(current, 'subtitle')}`;
     $('#pm-title').textContent = current.name;
     $('#pm-subtitle').textContent = pText(current, 'subtitle');
@@ -164,6 +167,11 @@
     $('#pm-sizes').innerHTML = current.sizes.map(s => `<button type="button" class="size" aria-pressed="false" data-size="${s}">${s}</button>`).join('');
     pm.showModal();
   }
+  $('#pm-thumbs').addEventListener('click', e => {
+    const b = e.target.closest('.pm__thumb'); if (!b) return;
+    $('#pm-img').src = b.dataset.pic;
+    $$('.pm__thumb', $('#pm-thumbs')).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  });
   $('#pm-sizes').addEventListener('click', e => {
     const b = e.target.closest('.size'); if (!b) return;
     size = b.dataset.size;
