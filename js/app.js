@@ -5,6 +5,8 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const byId = id => C.products.find(p => p.id === id);
+  const introVideo = document.querySelector('.intro__video');
+  if (introVideo && matchMedia('(prefers-reduced-motion: reduce)').matches) { introVideo.removeAttribute('autoplay'); introVideo.pause(); }
   const store = {
     get: k => { try { return localStorage.getItem(k); } catch { return null; } },
     set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} },
