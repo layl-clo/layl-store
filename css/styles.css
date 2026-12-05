@@ -251,6 +251,11 @@ input[aria-invalid="true"] { border-color: var(--danger); }
 .intro__btn:hover, .intro__btn:focus-visible { background: #fff; color: #0D1012; }
 .intro__down { position: absolute; left: 50%; bottom: clamp(28px, 6vh, 56px); width: 48px; height: 48px; margin-left: -24px; display: grid; place-items: center; color: #fff; animation: intro-bob 2.2s var(--ease) infinite; }
 .intro__down svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.intro__ig { position: absolute; top: clamp(16px, 3vh, 28px); inset-inline-end: var(--gutter); display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 4px; color: #fff; text-decoration: none; font-size: 14px; letter-spacing: .04em; opacity: .85; transition: opacity .2s var(--ease); }
+.intro__ig:hover, .intro__ig:focus-visible { opacity: 1; }
+.intro__ig svg, .footer__ig svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.intro__ig svg .fill, .footer__ig svg .fill { fill: currentColor; stroke: none; }
+.footer__ig { display: inline-flex; align-items: center; gap: 8px; }
 @keyframes intro-bob { 0%, 100% { transform: translateY(0); opacity: .75; } 50% { transform: translateY(8px); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
