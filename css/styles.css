@@ -117,6 +117,10 @@ button { font: inherit; color: inherit; }
 .card__title { font-size: 14px; font-weight: 500; }
 .card__sub { font-size: 14px; color: var(--fg-muted); }
 .card__price { font-size: 14px; margin-top: 8px; }
+.card__limit { display: block; font-size: 12px; color: var(--fg-muted); margin-top: 2px; }
+.pm__limit { font-size: 14px; color: var(--fg-muted); margin-top: 2px; }
+.card__badge--soon { background: #0D1012; color: #fff; }
+.size:disabled, #pm-add:disabled { opacity: .45; cursor: not-allowed; }
 
 /* Story */
 .story { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 40px; background: var(--inv-bg); color: var(--inv-fg); padding: 88px var(--gutter); overflow: hidden; }
