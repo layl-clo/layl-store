@@ -54,6 +54,7 @@ window.LAYL_CONFIG = {
       price: 13990,
       badge: 'Первый дроп',
       image: 'img/more-than-i-was-hoodie.webp',
+      available: false,
       images: ['img/more-than-i-was-hoodie.webp', 'img/hoodie-front.webp'],
       sizes: ['S', 'M', 'L'],
       description: '«I’m not everything I want to be, but I’m more than I was» — «я ещё не всё, кем хочу быть, но я больше, чем был». Худи оверсайз с ярким синим принтом на спине.',

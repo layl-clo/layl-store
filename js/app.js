@@ -135,12 +135,13 @@
           <div class="card__media">
             <img src="${p.image}" alt="" loading="lazy" width="400" height="500">
             ${p.images && p.images[1] ? `<img class="card__alt" src="${p.images[1]}" alt="" loading="lazy" width="400" height="500">` : ''}
-            ${p.badge ? `<span class="card__badge">${esc(t('badgeNew'))}</span>` : ''}
+            ${p.available === false ? `<span class="card__badge card__badge--soon">${esc(t('unavailable'))}</span>` : p.badge ? `<span class="card__badge">${esc(t('badgeNew'))}</span>` : ''}
           </div>
           <div class="card__body">
             <span class="card__title">${esc(p.name)}</span>
             <span class="card__sub">${esc(pText(p, 'subtitle'))}</span>
             <span class="card__price">${money(p.price)}</span>
+            ${p.available === false ? '' : `<span class="card__limit">${esc(t('limitNote'))}</span>`}
           </div>
         </button>
       </li>`).join('');
@@ -160,13 +161,17 @@
     $('#pm-subtitle').textContent = pText(current, 'subtitle');
     $('#pm-price').textContent = money(current.price);
     $('#pm-desc').textContent = pText(current, 'description');
+    const off = current.available === false;
+    $('#pm-add').disabled = off;
+    $('#pm-add').textContent = t(off ? 'unavailable' : 'addToCart');
+    $$('.pm__limit').forEach(el => { el.hidden = off; });
   }
   function openProduct(id) {
     current = byId(id); size = null; qty = 1;
     fillProduct();
     $('#pm-qty').textContent = qty;
     $('#pm-size-error').hidden = true;
-    $('#pm-sizes').innerHTML = current.sizes.map(s => `<button type="button" class="size" aria-pressed="false" data-size="${s}">${s}</button>`).join('');
+    $('#pm-sizes').innerHTML = current.sizes.map(s => `<button type="button" class="size" aria-pressed="false" data-size="${s}"${current.available === false ? ' disabled' : ''}>${s}</button>`).join('');
     pm.showModal();
   }
   $('#pm-thumbs').addEventListener('click', e => {
@@ -183,6 +188,7 @@
   $('#pm-minus').onclick = () => { qty = Math.max(1, qty - 1); $('#pm-qty').textContent = qty; };
   $('#pm-plus').onclick = () => { qty = Math.min(10, qty + 1); $('#pm-qty').textContent = qty; };
   $('#pm-add').onclick = () => {
+    if (current.available === false) return;
     if (!size) { $('#pm-size-error').hidden = false; $('#pm-sizes .size').focus(); return; }
     const line = cart.find(i => i.id === current.id && i.size === size);
     line ? (line.qty = Math.min(10, line.qty + qty)) : cart.push({ id: current.id, size, qty });
