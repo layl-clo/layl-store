@@ -75,13 +75,19 @@
     return code === 'USD' ? `${s}${v}` : `${v} ${s}`;
   };
   const money = (kzt, code = cur) => fmt(convert(kzt, code), code);
+
+  /* ---------- Секретная скидка (страница /forgive/) ---------- */
+  const deal = C.secretDeal;
+  const hasDeal = p => !!deal && p.id === deal.product && store.get('layl-secret') === deal.code;
+  const priceOf = p => (hasDeal(p) ? Math.round(p.price * (100 - deal.percent) / 100) : p.price);
+  const priceHtml = p => (hasDeal(p) ? `<s class="was">${money(p.price)}</s> ${money(priceOf(p))}` : money(p.price));
   const curSelect = $('#currency');
   curSelect.innerHTML = Object.entries(C.currencies).map(([k, c]) => `<option value="${k}">${esc(c.label)}</option>`).join('');
   curSelect.value = cur;
   curSelect.addEventListener('change', () => {
     cur = curSelect.value; store.set(CUR_KEY, cur);
     renderGrid(); renderCart();
-    if (current) $('#pm-price').textContent = money(current.price);
+    if (current) $('#pm-price').innerHTML = priceHtml(current);
   });
 
   /* ---------- Тема: системная / светлая / тёмная ---------- */
@@ -131,7 +137,7 @@
     const items = C.products.filter(p => activeCat === 'all' || p.category === activeCat);
     $('#product-grid').innerHTML = items.map(p => `
       <li>
-        <button class="card" data-open="${p.id}" aria-label="${esc(t('cardAria', { name: p.name, price: money(p.price) }))}">
+        <button class="card" data-open="${p.id}" aria-label="${esc(t('cardAria', { name: p.name, price: money(priceOf(p)) }))}">
           <div class="card__media">
             <img src="${p.image}" alt="" loading="lazy" width="400" height="500">
             ${p.images && p.images[1] ? `<img class="card__alt" src="${p.images[1]}" alt="" loading="lazy" width="400" height="500">` : ''}
@@ -140,7 +146,7 @@
           <div class="card__body">
             <span class="card__title">${esc(p.name)}</span>
             <span class="card__sub">${esc(pText(p, 'subtitle'))}</span>
-            <span class="card__price">${money(p.price)}</span>
+            <span class="card__price">${priceHtml(p)}</span>
             ${p.available === false ? '' : `<span class="card__limit">${esc(t('limitNote'))}</span>`}
           </div>
         </button>
@@ -159,8 +165,9 @@
     $('#pm-img').alt = `${current.name} — ${pText(current, 'subtitle')}`;
     $('#pm-title').textContent = current.name;
     $('#pm-subtitle').textContent = pText(current, 'subtitle');
-    $('#pm-price').textContent = money(current.price);
-    $('#pm-desc').textContent = pText(current, 'description');
+    $('#pm-price').innerHTML = priceHtml(current);
+    const desc = esc(pText(current, 'description'));
+    $('#pm-desc').innerHTML = deal && current.id === deal.product ? desc.replace('forgive', `<a class="pm__secret" href="forgive/?lang=${lang}">forgive</a>`) : desc;
     const off = current.available === false;
     $('#pm-add').disabled = off;
     $('#pm-add').textContent = t(off ? 'unavailable' : 'addToCart');
@@ -209,7 +216,7 @@
   /* ---------- Корзина ---------- */
   const drawer = $('#cart-drawer');
   $('#cart-open').onclick = () => { showCartView(); drawer.showModal(); };
-  const total = () => cart.reduce((s, i) => s + byId(i.id).price * i.qty, 0);
+  const total = () => cart.reduce((s, i) => s + priceOf(byId(i.id)) * i.qty, 0);
 
   function renderCart() {
     const count = cart.reduce((s, i) => s + i.qty, 0);
@@ -222,7 +229,7 @@
         <div class="cart-item__img"><img src="${p.image}" alt=""></div>
         <div>
           <p class="cart-item__name">${esc(p.name)}</p>
-          <p class="cart-item__meta">${esc(t('sizeLine', { size: i.size }))} · ${money(p.price)}</p>
+          <p class="cart-item__meta">${esc(t('sizeLine', { size: i.size }))} · ${priceHtml(p)}</p>
           <div class="qty">
             <button type="button" class="qty__btn" data-dec="${n}" aria-label="${esc(t('qtyDec'))} — ${esc(p.name)}">−</button>
             <output>${i.qty}</output>
@@ -294,7 +301,8 @@
         delivery: t('delivery')[deliveryIdx], deliveryRu: I.strings.ru.delivery[deliveryIdx], comment: data.comment.trim(),
       },
       channel: data.channel,
-      items: cart.map(i => { const p = byId(i.id); return { id: p.id, name: p.name, size: i.size, qty: i.qty, price: p.price }; }),
+      items: cart.map(i => { const p = byId(i.id); return { id: p.id, name: p.name, size: i.size, qty: i.qty, price: priceOf(p) }; }),
+      promo: cart.some(i => hasDeal(byId(i.id))) ? `${deal.code} −${deal.percent}%` : '',
       total: total(),                     // в тенге
       currency: C.baseCurrency,
       displayCurrency: cur,
@@ -327,6 +335,7 @@
       ...o.items.map((i, n) => t('orderLine', { n: n + 1, name: i.name, size: i.size, qty: i.qty, sum: money(i.price * i.qty) })),
       '',
       `${t('orderTotal')}: ${money(o.total)}` + (cur !== C.baseCurrency ? ` (${money(o.total, C.baseCurrency)})` : ''),
+      ...(o.promo ? [`🎁 ${o.promo}`] : []),
       '',
       `${t('orderName')}: ${o.customer.name}`,
       `${t('orderPhone')}: ${o.customer.phone}`,
@@ -364,4 +373,6 @@
   }
 
   applyLang();
+  // Вернулись кнопкой «назад» с секретной страницы — обновляем цены
+  addEventListener('pageshow', e => { if (e.persisted) applyLang(); });
 })();

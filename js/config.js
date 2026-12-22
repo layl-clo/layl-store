@@ -32,6 +32,10 @@ window.LAYL_CONFIG = {
     { id: 'tees', label: 'Футболки' },
   ],
 
+  // Пасхалка: слово «forgive» в описании худи ведёт на страницу /forgive/,
+  // она открывает скидку. Чтобы выключить: secretDeal: null
+  secretDeal: { product: 'forgive-hoodie', percent: 20, code: 'FORGIVE20' },
+
   // Товары. price — в тенге.
   products: [
     {
