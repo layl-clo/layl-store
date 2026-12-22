@@ -7,6 +7,10 @@
   const byId = id => C.products.find(p => p.id === id);
   const introVideo = document.querySelector('.intro__video');
   if (introVideo && matchMedia('(prefers-reduced-motion: reduce)').matches) { introVideo.removeAttribute('autoplay'); introVideo.pause(); }
+  else if (introVideo && 'IntersectionObserver' in window) {
+    // Видео крутится, только пока его видно: дальше по странице не грузит телефон
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) introVideo.play().catch(() => {}); else introVideo.pause(); }).observe(introVideo);
+  }
   const store = {
     get: k => { try { return localStorage.getItem(k); } catch { return null; } },
     set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} },
