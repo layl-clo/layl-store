@@ -35,16 +35,16 @@ window.LAYL_CONFIG = {
   // Товары. price — в тенге.
   products: [
     {
-      id: 'maktub-hoodie',
-      name: 'Maktub Hoodie',
-      subtitle: 'Чёрный · «كل شيء مكتوب» на спине',
+      id: 'forgive-hoodie',
+      name: 'Forgive Hoodie',
+      subtitle: 'Чёрный · «forgive.» на спине',
       category: 'hoodies',
       price: 13990,
       badge: 'Первый дроп',
-      image: 'img/maktub-hoodie.webp',
-      images: ['img/maktub-hoodie.webp', 'img/hoodie-front.webp'],
+      image: 'img/forgive-hoodie.webp',
+      images: ['img/forgive-hoodie.webp', 'img/hoodie-front.webp'],
       sizes: ['S', 'M', 'L'],
-      description: '«كل شيء مكتوب» — «всё предначертано». Плотный хлопковый худи оверсайз с крупной арабской надписью на спине и подписью LAYL.',
+      description: '«forgive.» — прощай. Плотный хлопковый худи свободного кроя с жёлтой рукописной надписью на спине и подписью LAYL.',
     },
     {
       id: 'more-than-i-was-hoodie',
