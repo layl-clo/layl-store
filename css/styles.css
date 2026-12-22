@@ -13,7 +13,7 @@
   --inv-bg: #0D1012;         /* тёмные секции: hero, история, подвал */
   --inv-fg: #FFFFFF;
   --inv-muted: #C9CCD0;
-  --accent: #1AA3FF;         /* голубой из принта Coldest */
+  --accent: #8A8A8A;         /* нейтральный серый: рамка фокуса */
   --danger: #C62828;
   --backdrop: rgb(13 16 18 / .55);
   --font-display: "Oswald", "Arial Narrow", sans-serif;
@@ -83,12 +83,12 @@ button { font: inherit; color: inherit; }
 .header__logo img { height: 48px; width: auto; }
 .header__actions { grid-column: 3; justify-self: end; display: flex; align-items: center; gap: 4px; }
 .picker select { min-height: 40px; width: auto; padding-block: 0; padding-inline: 10px 26px; border: 1px solid var(--line); font-size: 13px; font-weight: 500; background-color: var(--bg); cursor: pointer; }
-.cart-count { position: absolute; top: 4px; inset-inline-end: 2px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--accent); color: #fff; font-size: 11px; font-weight: 600; line-height: 18px; text-align: center; }
+.cart-count { position: absolute; top: 4px; inset-inline-end: 2px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--fg); color: var(--bg); font-size: 11px; font-weight: 600; line-height: 18px; text-align: center; }
 
 /* Hero */
 .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100svh - 113px); background: var(--inv-bg); color: var(--inv-fg); overflow: hidden; }
 .hero__content { order: -1; display: flex; flex-direction: column; justify-content: flex-end; gap: 20px; padding: 56px var(--gutter); }
-.hero__kicker { font-family: var(--font-display); font-size: 1rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.hero__kicker { font-family: var(--font-display); font-size: 1rem; letter-spacing: .08em; text-transform: uppercase; color: var(--inv-muted); }
 .hero h1 { font-size: clamp(3rem, 7.5vw, 6.5rem); }
 .hero__text { max-width: 44ch; color: var(--inv-muted); font-size: 1rem; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; }
@@ -133,7 +133,7 @@ button { font: inherit; color: inherit; }
 .how h2 { margin-bottom: 32px; }
 .how__steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
 .how__steps li { background: var(--panel); padding: 32px 28px; display: grid; gap: 12px; align-content: start; }
-.how__steps span { font-family: var(--font-display); font-size: 2.4rem; line-height: 1; color: var(--accent); }
+.how__steps span { font-family: var(--font-display); font-size: 2.4rem; line-height: 1; color: var(--fg-muted); }
 .how__steps h3 { font-size: 1.35rem; }
 .how__steps p { color: var(--fg-soft); }
 
