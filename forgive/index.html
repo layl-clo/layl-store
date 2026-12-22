@@ -67,28 +67,38 @@ s{color:#8a8a8a}
     { w: 1020, h: 657, pen: pens(K.fp), ms: 5600, box: [.86, .62, .5], ink: x => { x.fillStyle = '#F1C615'; x.fill(inkF); } },
     { w: 820, h: 954, pen: pens(K.gp), ms: 5000, box: [.7, .46, .34], ink: x => x.drawImage(logo, 8, 8, 508, 592, 10, 10, 800, 934) },
   ];
-  const cv = $('c'), ctx = cv.getContext('2d'), mask = document.createElement('canvas'), mx = mask.getContext('2d');
+  const cv = $('c'), ctx = cv.getContext('2d'), mask = document.createElement('canvas'), mx = mask.getContext('2d'), art = document.createElement('canvas'), ax = art.getContext('2d');
   let cur = -1, view, job = 0, done = false;
   const sleep = ms => new Promise(r => setTimeout(r, ms));
 
   function place(s) {
     const r = Math.min(2, devicePixelRatio || 1);
-    cv.width = mask.width = innerWidth * r; cv.height = mask.height = innerHeight * r;
+    cv.width = mask.width = art.width = innerWidth * r; cv.height = mask.height = art.height = innerHeight * r;
     const k = Math.min(cv.width * s.box[0] / s.w, cv.height * s.box[1] / s.h);
     view = [k, 0, 0, k, (cv.width - s.w * k) / 2, cv.height * s.box[2] - s.h * k / 2];
     mx.setTransform(...view); mx.lineCap = mx.lineJoin = 'round';
+    ax.setTransform(...view); s.ink(ax);        // готовый рисунок: считаем один раз
   }
   function paint(s, full) {
-    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'source-over'; ctx.clearRect(0, 0, cv.width, cv.height);
-    ctx.setTransform(...view); s.ink(ctx);
-    if (!full) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'destination-in'; ctx.drawImage(mask, 0, 0); }
+    // Перерисовываем только кусочек вокруг пера, а не весь экран
+    const [k, , , , ox, oy] = view, b = full ? null : s.box2; s.box2 = null;
+    if (!full && !b) return;
+    const x = b ? Math.max(0, Math.floor(b[0] * k + ox) - 2) : 0, y = b ? Math.max(0, Math.floor(b[1] * k + oy) - 2) : 0;
+    const w = (b ? Math.min(cv.width, Math.ceil(b[2] * k + ox) + 2) : cv.width) - x, h = (b ? Math.min(cv.height, Math.ceil(b[3] * k + oy) + 2) : cv.height) - y;
+    if (w <= 0 || h <= 0) return;
+    ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip(); ctx.clearRect(x, y, w, h);
+    ctx.drawImage(art, x, y, w, h, x, y, w, h);
+    if (!full) { ctx.globalCompositeOperation = 'destination-in'; ctx.drawImage(mask, x, y, w, h, x, y, w, h); }
+    ctx.restore();
   }
   // Кладёт на маску всё, что перо прошло до расстояния dist
   function lay(s, dist) {
     for (; s.i < s.seg.length; s.i++) {
       const [x0, y0, r0, x1, y1, r1, a, b] = s.seg[s.i], t = Math.min(1, (dist - a) / (b - a || 1));
       if (t <= 0) return;
-      mx.lineWidth = r0 + r1; mx.beginPath(); mx.moveTo(x0, y0); mx.lineTo(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t); mx.stroke();
+      const r = r0 + r1, q = s.box2 ||= [1e9, 1e9, -1e9, -1e9];
+      q[0] = Math.min(q[0], x0 - r, x1 - r); q[1] = Math.min(q[1], y0 - r, y1 - r); q[2] = Math.max(q[2], x0 + r, x1 + r); q[3] = Math.max(q[3], y0 + r, y1 + r);
+      mx.lineWidth = r; mx.beginPath(); mx.moveTo(x0, y0); mx.lineTo(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t); mx.stroke();
       if (t < 1) return;
     }
   }
