@@ -171,7 +171,7 @@
     $('#pm-subtitle').textContent = pText(current, 'subtitle');
     $('#pm-price').innerHTML = priceHtml(current);
     const desc = esc(pText(current, 'description'));
-    $('#pm-desc').innerHTML = deal && current.id === deal.product ? desc.replace('forgive', `<a class="pm__secret" href="forgive/?lang=${lang}">forgive</a>`) : desc;
+    $('#pm-desc').innerHTML = deal && current.id === deal.product ? desc.replace('forgive', `<span class="pm__secret">forgive</span>`) : desc;
     const off = current.available === false;
     $('#pm-add').disabled = off;
     $('#pm-add').textContent = t(off ? 'unavailable' : 'addToCart');
@@ -185,6 +185,7 @@
     $('#pm-sizes').innerHTML = current.sizes.map(s => `<button type="button" class="size" aria-pressed="false" data-size="${s}"${current.available === false ? ' disabled' : ''}>${s}</button>`).join('');
     pm.showModal();
   }
+  $('#pm-desc').addEventListener('click', e => { if (e.target.closest('.pm__secret')) location.href = `forgive/?lang=${lang}`; });
   $('#pm-thumbs').addEventListener('click', e => {
     const b = e.target.closest('.pm__thumb'); if (!b) return;
     $('#pm-img').src = b.dataset.pic;
