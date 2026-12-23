@@ -11,10 +11,10 @@
 <style>
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;background:#000;color:#fff;overflow:hidden;font-family:Inter,system-ui,sans-serif}
-canvas{position:fixed;inset:0;width:100%;height:100%;transition:opacity .5s}
+canvas{position:fixed;inset:0;width:100%;height:100%;transition:opacity .22s}
 canvas.out{opacity:0}
-.offer{position:fixed;inset:auto 0 0;height:36%;padding:0 20px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .7s,transform .7s,visibility 0s .7s}
-.offer.on{opacity:1;visibility:visible;transform:none;transition:opacity .7s,transform .7s}
+.offer{position:fixed;inset:auto 0 0;height:36%;padding:0 20px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .4s,transform .4s,visibility 0s .4s}
+.offer.on{opacity:1;visibility:visible;transform:none;transition:opacity .4s,transform .4s}
 h1{font:700 clamp(1.7rem,6vw,2.7rem)/1.1 Oswald,sans-serif;text-transform:uppercase}
 p{color:#bdbdbd;font-size:15px;line-height:1.5;max-width:36ch}
 s{color:#8a8a8a}
@@ -64,8 +64,8 @@ s{color:#8a8a8a}
   }
   const inkF = new Path2D(d), logo = new Image();
   const scenes = [
-    { w: 1020, h: 657, pen: pens(K.fp), ms: 5600, box: [.86, .62, .5], ink: x => { x.fillStyle = '#F1C615'; x.fill(inkF); } },
-    { w: 820, h: 954, pen: pens(K.gp), ms: 5000, box: [.7, .46, .34], ink: x => x.drawImage(logo, 8, 8, 508, 592, 10, 10, 800, 934) },
+    { w: 1020, h: 657, pen: pens(K.fp), ms: 1700, box: [.86, .62, .5], ink: x => { x.fillStyle = '#F1C615'; x.fill(inkF); } },
+    { w: 820, h: 954, pen: pens(K.gp), ms: 1700, box: [.7, .46, .34], ink: x => x.drawImage(logo, 8, 8, 508, 592, 10, 10, 800, 934) },
   ];
   const cv = $('c'), ctx = cv.getContext('2d'), mask = document.createElement('canvas'), mx = mask.getContext('2d'), art = document.createElement('canvas'), ax = art.getContext('2d');
   let cur = -1, view, job = 0, done = false;
@@ -106,7 +106,6 @@ s{color:#8a8a8a}
     s.seg = []; s.i = 0; let at = 0;
     for (const p of s.pen) {
       for (let i = 0; i + 5 < p.length; i += 3) { const L = Math.max(1, Math.hypot(p[i + 3] - p[i], p[i + 4] - p[i + 1])); s.seg.push([p[i], p[i + 1], p[i + 2], p[i + 3], p[i + 4], p[i + 5], at, at += L]); }
-      at += 90;                                 // перо отрывается от бумаги
     }
     s.len = at;
   }
@@ -131,7 +130,7 @@ s{color:#8a8a8a}
     const me = ++job;
     for (cur = 0; cur < 2; cur++) {
       cv.classList.remove('out'); await write(scenes[cur], me); if (me !== job) return;
-      if (cur < 1) { await sleep(900); if (me !== job) return; cv.classList.add('out'); await sleep(550); if (me !== job) return; }
+      if (cur < 1) { await sleep(380); if (me !== job) return; cv.classList.add('out'); await sleep(240); if (me !== job) return; }
     }
     cur = 1; reveal();
   }
