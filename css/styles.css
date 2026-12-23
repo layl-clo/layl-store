@@ -174,8 +174,7 @@ dialog::backdrop { background: var(--backdrop); }
 .pm__subtitle { color: var(--fg-muted); }
 .pm__price { font-size: 1.15rem; font-weight: 600; }
 .pm__desc { color: var(--fg-soft); }
-.pm__secret { color: inherit; text-decoration: none; transition: color .2s; }
-.pm__secret:hover { color: #C99F00; }
+.pm__desc, .pm__secret { -webkit-tap-highlight-color: transparent; }  /* секретное слово ничем не выделяется */
 .was { color: var(--fg-muted); font-weight: 400; }
 .sizes { border: 0; padding: 0; margin: 8px 0 0; }
 .sizes legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
